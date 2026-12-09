@@ -27,6 +27,11 @@ if (LINE !== LINE.trim()) {
 if (/  /.test(LINE)) {
   throw new Error("LINE must not contain double spaces");
 }
+// The joke only lands if the scale is in the line: the commit message
+// must name the 214 files the "small refactor" touched.
+if (!LINE.includes("214")) {
+  throw new Error('LINE must name the 214 files the refactor touched');
+}
 
 // --- Resolve the output dir (required) ---
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
